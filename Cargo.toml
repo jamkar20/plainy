@@ -1,0 +1,13 @@
+[package]
+name = "plainy"
+version = "0.1.0"
+edition = "2024"
+description = "A simple, calm plain-text editor built with Rust and GPUI."
+license = "MIT"
+
+[dependencies]
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
+gpui-component = "1.1.0"
+rfd = { version = "0.18.0", features = ["common-controls-v6"] }
+
