@@ -13,7 +13,8 @@ use gpui_component::menu::AppMenuBar;
 use gpui_component::native_menu::NativeMenu;
 use gpui_component::status_bar::StatusBar;
 use gpui_component::{
-    ActiveTheme, GlobalState, Icon, IconName, Root, RopeExt, Sizable, Theme, init as init_components,
+    ActiveTheme, GlobalState, Icon, IconName, Root, RopeExt, Sizable, Theme,
+    init as init_components,
 };
 use gpui_platform::application;
 
@@ -206,7 +207,7 @@ impl Plainy {
                 .indent_guides(false)
                 .placeholder("Start writing...");
 
-            apply_language_to_state(&mut state, view.language, window, cx);
+            apply_language_to_state(&mut state, view.language, cx);
             state
         });
 
@@ -274,7 +275,7 @@ impl Plainy {
     fn set_language(&mut self, lang: SyntaxLanguage, window: &mut Window, cx: &mut Context<Self>) {
         self.view.language = lang;
         self.editor.update(cx, |state, cx| {
-            apply_language_to_state(state, lang, window, cx);
+            apply_language_to_state(state, lang, cx);
             cx.notify();
         });
         self.view_changed(cx);
@@ -427,11 +428,9 @@ impl Plainy {
 fn apply_language_to_state(
     state: &mut EditorState,
     lang: SyntaxLanguage,
-    _window: &mut Window,
-    _cx: &mut Context<EditorState>,
+    cx: &mut Context<EditorState>,
 ) {
-    let _lang_id = lang.language_id();
-    let _ = state;
+    state.set_highlighter(lang.language_id(), cx);
 }
 
 fn push_syntax_menu_items(items: &mut Vec<MenuItem>, selected: SyntaxLanguage) {
