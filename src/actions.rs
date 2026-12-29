@@ -1,0 +1,32 @@
+use gpui::actions;
+
+actions!(
+    plainy,
+    [
+        Quit,
+        ToggleLineNumbers,
+        ToggleStatusBar,
+        ToggleWordWrap,
+        ZoomIn,
+        ZoomOut,
+        ZoomReset,
+        SetLangPlain,
+        SetLangC,
+        SetLangCpp,
+        SetLangCSharp,
+        SetLangJava,
+        SetLangGo,
+        SetLangRust,
+        SetLangJavaScript,
+        SetLangTypeScript,
+        SetLangHtml,
+        SetLangCss,
+        SetLangJsx,
+        SetLangTsx,
+        SetLangJson,
+        SetLangYaml,
+        SetLangYml,
+        SetLangToml,
+        SetLangPython,
+    ]
+);
